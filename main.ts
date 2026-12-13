@@ -12,9 +12,10 @@
 // $MAKEFUN_OUTPUT_DIR/entry.txt), byte for byte as the judge will read
 // it, and refuses loudly if the text ever leaves the gate's 1..200 cap.
 //
-// Run locally with:  mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// Run locally with:  MAKEFUN_OUTPUT_DIR=out node main.ts
+// (the output directory is created if it does not exist yet)
 
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const LINE =
@@ -29,5 +30,6 @@ if (LINE.length < 1 || LINE.length > 200) {
 }
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'entry.txt'), LINE);
 console.log(`entry.txt delivered: ${LINE.length} characters`);
